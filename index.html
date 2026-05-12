@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calc IV — Final: Vector Calculus Review</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+  onload="document.addEventListener('DOMContentLoaded', () => { renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  }); initAll(); })"></script>
+<style>
+:root {
+  --bg: #f4f5f9;
+  --surf: #ffffff;
+  --card: #ffffff;
+  --card2: #f0f1f7;
+  --border: #e2e4ef;
+  --border2: #cdd0e3;
+  --accent: #6d28d9;
+  --adim: #ede9fe;
+  --blue: #047857;
+  --bdim: #d1fae5;
+  --amber: #b45309;
+  --amdim: #fef9c3;
+  --rose: #be123c;
+  --rdim: #ffe4e6;
+  --text: #111827;
+  --text2: #374151;
+  --muted: #9ca3af;
+  --ok: #059669;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--text); font-family: 'Outfit', sans-serif; font-size: 15px; line-height: 1.65; }
+
+.header { background: var(--surf); border-bottom: 1px solid var(--border); padding: 18px 24px 16px; position: sticky; top: 0; z-index: 100; }
+.header-inner { max-width: 860px; margin: 0 auto; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.badge { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; background: var(--adim); color: var(--accent); border: 1px solid var(--border2); border-radius: 5px; padding: 3px 8px; white-space: nowrap; }
+.badge.green { background: var(--bdim); color: var(--blue); border-color: #1e4a38; }
+.badge.rose { background: var(--rdim); color: var(--rose); border-color: #3a1520; }
+.header-text { flex: 1; }
+.header-title { font-family: 'JetBrains Mono', monospace; font-size: 15px; font-weight: 600; color: var(--text); letter-spacing: 0.02em; }
+.header-sub { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--text2); margin-top: 2px; letter-spacing: 0.03em; }
+
+.tab-nav { background: var(--surf); border-bottom: 1px solid var(--border); overflow-x: auto; scrollbar-width: none; }
+.tab-nav::-webkit-scrollbar { display: none; }
+.tab-nav-inner { max-width: 860px; margin: 0 auto; display: flex; gap: 2px; padding: 8px 16px 0; }
+.stab { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 500; letter-spacing: 0.04em; color: var(--text2); background: none; border: none; border-bottom: 2px solid transparent; padding: 8px 16px 10px; cursor: pointer; white-space: nowrap; transition: color 0.18s, border-color 0.18s; }
+.stab:hover { color: var(--text); }
+.stab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
+.main { max-width: 860px; margin: 0 auto; padding: 28px 16px 60px; }
+
+.sec-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin: 32px 0 12px; }
+.sec-label:first-child { margin-top: 0; }
+
+.sec-header { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+.sec-title { font-size: 18px; font-weight: 700; color: var(--text); }
+.weight-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; padding: 2px 8px; border-radius: 4px; letter-spacing: 0.06em; }
+.weight-tag.low { background: var(--bdim); color: var(--blue); border: 1px solid #1e4a38; }
+.weight-tag.high { background: var(--adim); color: var(--accent); border: 1px solid var(--border2); }
+
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 20px 22px; margin-bottom: 14px; }
+.card-title { font-weight: 700; font-size: 15px; color: var(--text); margin-bottom: 10px; }
+.card p { color: var(--text2); margin-bottom: 8px; font-size: 14px; }
+.card p:last-child { margin-bottom: 0; }
+
+.box { border-radius: 8px; padding: 14px 16px; margin: 12px 0; font-size: 14px; }
+.box.accent { background: var(--adim); border: 1px solid var(--border2); color: var(--text2); }
+.box.blue { background: var(--bdim); border: 1px solid #1e4a38; color: var(--text2); }
+.box.rose { background: var(--rdim); border: 1px solid #3a1520; color: var(--text2); }
+.box.amber { background: var(--amdim); border: 1px solid #3a2808; color: var(--text2); }
+.box .box-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.box.accent .box-label { color: var(--accent); }
+.box.blue .box-label { color: var(--blue); }
+.box.rose .box-label { color: var(--rose); }
+.box.amber .box-label { color: var(--amber); }
+.box .katex-display { margin: 8px 0; overflow-x: auto; }
+
+.steps { list-style: none; padding: 0; }
+.steps li { display: flex; gap: 12px; align-items: flex-start; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 14px; color: var(--text2); }
+.steps li:last-child { border-bottom: none; }
+.step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; color: var(--accent); background: var(--adim); border-radius: 4px; padding: 1px 6px; flex-shrink: 0; margin-top: 2px; }
+
+.example { background: var(--card2); border: 1px solid var(--border2); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; padding: 14px 16px; margin: 14px 0; font-size: 14px; }
+.example .ex-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 8px; }
+.example p { color: var(--text2); margin-bottom: 6px; }
+.example p:last-child { margin-bottom: 0; }
+
+.practice-card { background: var(--card); border: 1px solid var(--border2); border-left: 3px solid var(--blue); border-radius: 0 8px 8px 0; padding: 14px 16px; margin: 14px 0; }
+.practice-card .pr-label { font-family: 'JetBrains Mono', monospace; font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--blue); margin-bottom: 8px; }
+.practice-card p { color: var(--text2); font-size: 14px; margin-bottom: 6px; }
+
+.toggle-sol { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; letter-spacing: 0.05em; padding: 6px 14px; border-radius: 6px; border: 1px solid var(--border2); background: var(--card2); color: var(--text2); cursor: pointer; margin-top: 10px; transition: all 0.15s; }
+.toggle-sol:hover { background: var(--bdim); border-color: var(--blue); color: var(--blue); }
+.sol-body { display: none; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 14px; color: var(--text2); }
+.sol-body p { margin-bottom: 6px; }
+.sol-body p:last-child { margin-bottom: 0; }
+.sol-body .katex-display { margin: 8px 0; overflow-x: auto; }
+
+/* T/F cards */
+.tf-grid { display: flex; flex-direction: column; gap: 10px; }
+.tf-card { cursor: pointer; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; transition: border-color 0.2s, background 0.2s; user-select: none; }
+.tf-card:hover { border-color: var(--border2); }
+.tf-source { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.tf-statement { font-size: 14px; color: var(--text2); margin-bottom: 4px; }
+.tf-hint { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--muted); margin-top: 6px; }
+.tf-answer { display: none; margin-top: 12px; padding: 10px 14px; border-radius: 8px; font-size: 13px; color: var(--text2); }
+.tf-card.revealed .tf-answer { display: block; }
+.tf-card.t-true.revealed { border-color: var(--blue); }
+.tf-card.t-false.revealed { border-color: var(--rose); }
+.tf-card.t-true .tf-answer { background: var(--bdim); border: 1px solid #1e4a38; }
+.tf-card.t-false .tf-answer { background: var(--rdim); border: 1px solid #3a1520; }
+.tf-ans-label { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; margin-bottom: 4px; }
+.t-true .tf-ans-label { color: var(--blue); }
+.t-false .tf-ans-label { color: var(--rose); }
+.tf-ans-label::before { content: ''; display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+.t-true .tf-ans-label::before { background: var(--blue); }
+.t-false .tf-ans-label::before { background: var(--rose); }
+
+/* Decision tree */
+.decide-node { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px 20px; margin-bottom: 10px; }
+.decide-q { font-weight: 600; font-size: 14px; color: var(--text); margin-bottom: 10px; }
+.decide-branches { display: flex; flex-direction: column; gap: 8px; }
+.decide-branch { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; color: var(--text2); padding: 8px 12px; border-radius: 6px; background: var(--card2); border: 1px solid var(--border); }
+.decide-cond { font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+.decide-result { font-weight: 600; color: var(--text); }
+
+.divider { border: none; border-top: 1px solid var(--border); margin: 24px 0; }
+
+.katex-display { overflow-x: auto; }
+
+/* iPad / mobile */
+@media (max-width: 640px) {
+  body { font-size: 14px; }
+  .main { padding: 20px 12px 60px; }
+  .card { padding: 16px; }
+  .sec-title { font-size: 16px; }
+  .stab { padding: 8px 12px 10px; font-size: 10px; }
+  .toggle-sol { padding: 9px 16px; font-size: 12px; }
+  .tf-card { padding: 14px 16px; }
+  .decide-branch { flex-direction: column; gap: 4px; }
+  table { font-size: 12px; }
+  table th, table td { padding: 7px 8px; }
+  .header-inner { gap: 8px; }
+  .box { padding: 12px 14px; }
+}
+@media (max-width: 860px) {
+  .header-inner .badge { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="header-inner">
+    <span class="badge">CALC IV</span>
+    <div class="header-text">
+      <div class="header-title">Final Exam — Vector Calculus Review</div>
+      <div class="header-sub">MT1 material (5%) · MT2 material (60%) · T/F drill · Theorem decision guide</div>
+    </div>
+    <span class="badge green">5% MT1</span>
+    <span class="badge">60% MT2</span>
+  </div>
+</header>
+
+<nav class="tab-nav">
+  <div class="tab-nav-inner">
+    <button class="stab active" data-tab="tab-mt1">MT1 · Integration</button>
+    <button class="stab" data-tab="tab-mt2">MT2 · Theorems</button>
+    <button class="stab" data-tab="tab-decide">Which Theorem?</button>
+    <button class="stab" data-tab="tab-tf">T/F Drill</button>
+  </div>
+</nav>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 1 — MT1: Integration Techniques (5%)
+═══════════════════════════════════════════════ -->
+<div id="tab-mt1" class="tab-panel active">
+<div class="main">
+
+  <div class="sec-label">Part A — MT1 Material · 5% of Final Exam</div>
+  <div class="card">
+    <p>MT1 covered double/triple integrals, coordinate changes, and surface area — topics from Stewart Chapter 15. Only a small fraction of the final covers this, but these are the kinds of problems where losing points is entirely avoidable. The goal here is a quick memory-jog on the four core techniques.</p>
+  </div>
+
+  <!-- ─── 1A: Setting Up Double Integrals ─── -->
+  <div class="sec-label">1A · Setting Up Double Integrals (Type I / Type II)</div>
+  <div class="card">
+    <div class="card-title">Setting Up & Evaluating</div>
+    <p>A double integral $\iint_D f(x,y)\,dA$ computes signed volume under the surface $z = f(x,y)$ over a 2D region $D$. The first step is always to express $D$ as an iterated integral. A <strong>Type I</strong> region fixes $x$ and lets $y$ range between two curves of $x$; a <strong>Type II</strong> region fixes $y$ and lets $x$ range. The integrand guides your choice: if integrating in the given order produces something impossible to evaluate analytically (like $\sin(y^2)$ when $y$ is the inner variable), switch types — or reverse the order.</p>
+
+    <div class="box accent">
+      <div class="box-label">Key Formulas</div>
+      <p><strong>Type I</strong> (integrate $y$ first): $a \le x \le b$, $g_1(x) \le y \le g_2(x)$</p>
+      $$\iint_D f\,dA = \int_a^b \int_{g_1(x)}^{g_2(x)} f(x,y)\,dy\,dx$$
+      <p style="margin-top:8px"><strong>Type II</strong> (integrate $x$ first): $c \le y \le d$, $h_1(y) \le x \le h_2(y)$</p>
+      $$\iint_D f\,dA = \int_c^d \int_{h_1(y)}^{h_2(y)} f(x,y)\,dx\,dy$$
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p>Sketch the region first, always. Label every bounding curve with its equation. The integrand alone determines which type is <em>easier</em>; the region alone determines which type is <em>valid</em>. Choose based on both.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT1 Q4 (7 pts)</div>
+      <p>Evaluate $\displaystyle I = \iint_D \frac{1}{1+x^2}\,dA$ where $D$ is the triangle with vertices $(0,0)$, $(1,1)$, $(1,0)$.</p>
+      <p><strong>Step 1 — sketch.</strong> The three boundary lines are: $y = 0$ (bottom edge), $x = 1$ (right edge), and $y = x$ (hypotenuse from origin to $(1,1)$).</p>
+      <p><strong>Step 2 — choose type.</strong> The integrand $\frac{1}{1+x^2}$ has no $y$ in it, so integrating $y$ first (Type I) gives a trivial inner integral. Fix $x \in [0,1]$; for each $x$, $y$ runs from $0$ to $x$.</p>
+      <p><strong>Step 3 — evaluate.</strong></p>
+      $$I = \int_0^1 \int_0^x \frac{1}{1+x^2}\,dy\,dx = \int_0^1 \frac{x}{1+x^2}\,dx = \frac{1}{2}\Big[\ln(1+x^2)\Big]_0^1 = \frac{\ln 2}{2}$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Set up and evaluate $\displaystyle\iint_D xy\,dA$ where $D$ is the region bounded by $y = x^2$ and $y = x$.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p><strong>Sketch:</strong> $y=x^2$ and $y=x$ intersect at $(0,0)$ and $(1,1)$. Between them, $x \le y \le x^2$ is backwards — actually $x^2 \le x$ for $0 \le x \le 1$, so $y$ runs from $x^2$ to $x$ above the parabola.</p>
+        <p><strong>Set up (Type I):</strong> $x \in [0,1]$, $y \in [x^2, x]$.</p>
+        $$\int_0^1 \int_{x^2}^x xy\,dy\,dx = \int_0^1 x \cdot \frac{y^2}{2}\Big|_{x^2}^x\,dx = \int_0^1 x\cdot\frac{x^2 - x^4}{2}\,dx = \frac{1}{2}\int_0^1 (x^3 - x^5)\,dx$$
+        $$= \frac{1}{2}\left[\frac{x^4}{4} - \frac{x^6}{6}\right]_0^1 = \frac{1}{2}\left(\frac{1}{4} - \frac{1}{6}\right) = \frac{1}{2}\cdot\frac{1}{12} = \boxed{\frac{1}{24}}$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 1B: Reversing Order ─── -->
+  <div class="sec-label">1B · Reversing Order of Integration</div>
+  <div class="card">
+    <div class="card-title">Reversing Order of Integration</div>
+    <p>Sometimes you arrive at an iterated integral where the inner integral simply cannot be evaluated — the antiderivative doesn't exist in closed form. Classic examples: $e^{y^2}$, $\sin(y^2)$, $\frac{\sin y}{y}$, or $\sqrt{y}\cos y$ when $y$ is the inner variable. The fix is to reverse the order of integration. The key insight is that the <em>region</em> $D$ doesn't change — only the way you slice it.</p>
+
+    <div class="box blue">
+      <div class="box-label">The Recipe</div>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Sketch the region $D$ described by the original bounds. Draw both the outer limits as horizontal/vertical lines and the inner limits as curves.</li>
+        <li><span class="step-num">2</span>From the sketch, re-describe $D$ with the variables in the opposite role. Read new bounds directly off the sketch — do <em>not</em> just swap; the bounds change structure.</li>
+        <li><span class="step-num">3</span>Rewrite the integral with the new bounds and evaluate.</li>
+      </ol>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Critical Trap</div>
+      <p>The new outer limits are always <em>constants</em>. If after reversing your outer limits still contain a variable, you made an error — go back to the sketch.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT1 Q3 (5 pts)</div>
+      <p>Evaluate $\displaystyle\int_0^1 \int_{x^2}^1 \sqrt{y}\cos y\,dy\,dx$ by reversing the order.</p>
+      <p><strong>Why reverse?</strong> The inner integral $\int_{x^2}^1 \sqrt{y}\cos y\,dy$ has no closed form antiderivative in $y$ — we need to integrate $x$ first so $\sqrt{y}\cos y$ becomes a constant with respect to the inner variable.</p>
+      <p><strong>Sketch the region:</strong> Original description — $x \in [0,1]$ and $y \in [x^2, 1]$. This means for a given point $(x,y)$: $x$ ranges from $0$ to $1$ and $y \ge x^2$, i.e., $x \le \sqrt{y}$. Also $y \le 1$.</p>
+      <p>Re-described with $y$ outer: $y \in [0,1]$, and for each fixed $y$, $x$ ranges from $0$ to $\sqrt{y}$.</p>
+      $$\int_0^1 \int_0^{\sqrt{y}} \sqrt{y}\cos y\,dx\,dy = \int_0^1 \sqrt{y}\cos y \cdot \sqrt{y}\,dy = \int_0^1 y\cos y\,dy$$
+      <p><strong>Integration by parts</strong> with $u = y$, $dv = \cos y\,dy$:</p>
+      $$= \Big[y\sin y\Big]_0^1 - \int_0^1 \sin y\,dy = \sin 1 - \Big[-\cos y\Big]_0^1 = \sin 1 + \cos 1 - 1$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Evaluate $\displaystyle\int_0^1 \int_y^1 e^{x^2}\,dx\,dy$ by reversing the order.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p><strong>Region:</strong> $y \in [0,1]$, $x \in [y,1]$ — meaning $0 \le y \le x \le 1$. Reverse: $x \in [0,1]$, $y \in [0,x]$.</p>
+        $$\int_0^1 \int_0^x e^{x^2}\,dy\,dx = \int_0^1 e^{x^2}\cdot x\,dx = \frac{1}{2}\Big[e^{x^2}\Big]_0^1 = \boxed{\frac{e-1}{2}}$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 1C: Coordinate Changes ─── -->
+  <div class="sec-label">1C · Coordinate Changes (Polar, Spherical, Cylindrical)</div>
+  <div class="card">
+    <div class="card-title">Coordinate Changes</div>
+    <p>Whenever you see $x^2 + y^2$ in a 2D problem over a circular or annular region, polar coordinates collapse the complexity dramatically. In 3D, <strong>cylindrical coordinates</strong> handle regions with circular cross-sections (like a cylinder or cone), and <strong>spherical coordinates</strong> handle ball-like solids where distance from the origin matters. The non-negotiable rule: multiplying by the Jacobian converts the area/volume element.</p>
+
+    <div class="box accent">
+      <div class="box-label">Coordinate Systems</div>
+      <p><strong>Polar</strong> ($x = r\cos\theta$, $y = r\sin\theta$): $dA = r\,dr\,d\theta$</p>
+      <p style="margin-top:6px"><strong>Cylindrical</strong> ($x=r\cos\theta$, $y=r\sin\theta$, $z=z$): $dV = r\,dz\,dr\,d\theta$</p>
+      <p style="margin-top:6px"><strong>Spherical</strong> ($x=\rho\sin\phi\cos\theta$, $y=\rho\sin\phi\sin\theta$, $z=\rho\cos\phi$): $dV = \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$</p>
+      <p style="margin-top:8px">In spherical: $\rho \ge 0$ is radius, $\phi \in [0,\pi]$ is polar angle from <em>positive $z$-axis</em> (not latitude!), $\theta \in [0,2\pi]$ is azimuthal.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Reading Spherical Bounds</div>
+      <p>$\phi = 0$: positive $z$-axis (north pole). $\phi = \pi/2$: the $xy$-plane. $\phi = \pi$: negative $z$-axis (south pole). So $\phi \in [0, \pi/2]$ means the upper hemisphere. A cone opening downward from the $z$-axis at half-angle $\alpha$ is $\phi \in [0, \alpha]$.</p>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Never Forget</div>
+      <p>In spherical coordinates: $x^2+y^2+z^2 = \rho^2$. A sphere of radius $a$ centered at the origin is simply $\rho = a$. If the sphere is centered elsewhere, complete the square first.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT1 Q2 (4 pts)</div>
+      <p>The integral below is given in spherical coordinates. Describe the solid whose volume it represents, and evaluate it.</p>
+      $$I_2 = \int_0^{\pi/2}\int_0^{\pi/2}\int_0^3 \rho^2\sin\phi\,d\rho\,d\phi\,d\theta$$
+      <p><strong>Read the bounds:</strong> $\rho \in [0,3]$ means within the sphere of radius $3$. $\phi \in [0, \pi/2]$ means the upper hemisphere (above the $xy$-plane). $\theta \in [0, \pi/2]$ means the first quadrant ($x \ge 0$, $y \ge 0$). So this is the <strong>first-octant portion of the ball of radius 3</strong> (one eighth of the ball).</p>
+      <p><strong>Evaluate by separating variables</strong> (the integrand factors):</p>
+      $$I_2 = \left(\int_0^{\pi/2} d\theta\right)\left(\int_0^{\pi/2}\sin\phi\,d\phi\right)\left(\int_0^3 \rho^2\,d\rho\right) = \frac{\pi}{2}\cdot\Big[-\cos\phi\Big]_0^{\pi/2}\cdot\frac{\rho^3}{3}\Big|_0^3$$
+      $$= \frac{\pi}{2}\cdot(0-(-1))\cdot 9 = \frac{9\pi}{2}$$
+      <p><strong>Check:</strong> Volume of full ball of radius 3 is $\frac{4\pi}{3}(27) = 36\pi$. One eighth is $\frac{36\pi}{8} = \frac{9\pi}{2}$. ✓</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Evaluate $\displaystyle\iint_D e^{x^2+y^2}\,dA$ where $D = \{x^2+y^2 \le 4\}$.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p>Switch to polar. $x^2+y^2 = r^2$, $D$ becomes $r \in [0,2]$, $\theta \in [0,2\pi]$.</p>
+        $$\int_0^{2\pi}\int_0^2 e^{r^2}\cdot r\,dr\,d\theta = 2\pi \int_0^2 r e^{r^2}\,dr = 2\pi\cdot\frac{1}{2}\Big[e^{r^2}\Big]_0^2 = \pi(e^4 - 1)$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 1D: Surface Area ─── -->
+  <div class="sec-label">1D · Surface Area</div>
+  <div class="card">
+    <div class="card-title">Surface Area</div>
+    <p>Surface area generalizes arc length to 2D surfaces. For a surface $S$ that is the graph of $z = f(x,y)$ over a region $D$ in the $xy$-plane, the area is computed by summing up the areas of tiny tilted parallelograms across $D$. The tilt factor $\sqrt{1 + f_x^2 + f_y^2}$ accounts for how steeply the surface slopes. The hardest part is usually not the formula but finding $D$ — the shadow/projection of $S$ onto the $xy$-plane — especially when the surface is defined implicitly.</p>
+
+    <div class="box blue">
+      <div class="box-label">Surface Area Formula</div>
+      $$A(S) = \iint_D \sqrt{1 + \left(\frac{\partial f}{\partial x}\right)^2 + \left(\frac{\partial f}{\partial y}\right)^2}\,dA$$
+      <p>where $D$ is the projection of $S$ onto the $xy$-plane. To find $D$: project the boundary curves of $S$ down and find their $xy$-equations.</p>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Common Simplification</div>
+      <p>For a sphere $x^2+y^2+z^2 = R^2$ solved as $z = \sqrt{R^2-x^2-y^2}$: the partial derivatives satisfy $f_x^2 + f_y^2 = \frac{x^2+y^2}{R^2-x^2-y^2}$, so $1 + f_x^2 + f_y^2 = \frac{R^2}{R^2-r^2}$ and $\sqrt{\cdots} = \frac{R}{\sqrt{R^2-r^2}}$. This integral almost always calls for polar coordinates.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT1 Q5 (9 pts)</div>
+      <p>Find the surface area of the sphere $x^2+y^2+z^2 = 4z$ that lies inside the paraboloid $z = x^2 + y^2$.</p>
+      <p><strong>Step 1 — rewrite the sphere.</strong> Complete the square: $x^2+y^2+(z-2)^2 = 4$. This is a sphere of radius 2 centered at $(0,0,2)$, touching the origin and the point $(0,0,4)$.</p>
+      <p><strong>Step 2 — find the intersection.</strong> On the sphere: $x^2+y^2 = 4z - z^2$. On the paraboloid: $x^2+y^2 = z$. Equating: $z = 4z - z^2 \Rightarrow z^2 - 3z = 0 \Rightarrow z(z-3) = 0$. The nontrivial intersection is at $z=3$, giving $r^2 = x^2+y^2 = 3$.</p>
+      <p><strong>Step 3 — find $f(x,y)$ and $D$.</strong> The part of the sphere inside the paraboloid's cup (above $z = x^2+y^2$) is the upper cap: $z = 2 + \sqrt{4-x^2-y^2}$. The shadow is $D = \{x^2+y^2 \le 3\}$.</p>
+      <p><strong>Step 4 — compute partial derivatives.</strong></p>
+      $$f_x = \frac{-x}{\sqrt{4-r^2}},\quad f_y = \frac{-y}{\sqrt{4-r^2}},\quad 1 + f_x^2 + f_y^2 = 1 + \frac{r^2}{4-r^2} = \frac{4}{4-r^2}$$
+      <p><strong>Step 5 — evaluate in polar.</strong> $r \in [0,\sqrt{3}]$, $\theta \in [0,2\pi]$:</p>
+      $$A(S) = \int_0^{2\pi}\int_0^{\sqrt{3}} \frac{2}{\sqrt{4-r^2}}\cdot r\,dr\,d\theta$$
+      <p>Substitute $u = 4-r^2$, $du = -2r\,dr$. When $r=0$, $u=4$; when $r=\sqrt{3}$, $u=1$:</p>
+      $$= 2\pi\int_4^1 \frac{-\,du}{\sqrt{u}} = 2\pi\int_1^4 u^{-1/2}\,du = 2\pi\Big[2\sqrt{u}\Big]_1^4 = 2\pi(4-2) = 4\pi$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Find the surface area of the portion of the plane $z = 4 - x - y$ that lies inside the cylinder $x^2 + y^2 \le 4$.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p>$f(x,y) = 4-x-y$, so $f_x = -1$, $f_y = -1$. Thus $\sqrt{1+1+1} = \sqrt{3}$.</p>
+        <p>$D = \{x^2+y^2\le 4\}$, which has area $\pi(4)=4\pi$.</p>
+        $$A(S) = \iint_D \sqrt{3}\,dA = \sqrt{3}\cdot 4\pi = 4\sqrt{3}\,\pi$$
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 2 — MT2: Vector Calculus Theorems (60%)
+═══════════════════════════════════════════════ -->
+<div id="tab-mt2" class="tab-panel">
+<div class="main">
+
+  <div class="sec-label">Part B — MT2 Material · 60% of Final Exam</div>
+  <div class="card">
+    <p>This is the bulk of your exam. MT2 tested conservative fields, Green's theorem, and Stokes' theorem. The Divergence theorem was covered in lecture but did not appear on MT2 — making it prime material for the final. For each theorem, the critical skill is <em>recognition</em>: identifying what kind of problem you have and which tool applies before doing any calculation.</p>
+  </div>
+
+  <!-- ─── 2A: Conservative Fields & FTC ─── -->
+  <div class="sec-label">2A · Conservative Fields &amp; the Fundamental Theorem for Line Integrals</div>
+  <div class="card">
+    <div class="card-title">Conservative Fields &amp; FTC for Line Integrals</div>
+    <p>A vector field $\mathbf{F}$ is <strong>conservative</strong> if it equals the gradient of some scalar function $f$ — called a <em>potential function</em>. Conservative fields have a remarkable property: the line integral $\int_C \mathbf{F}\cdot d\mathbf{r}$ depends only on the endpoints of $C$, not on the path taken. This is the Fundamental Theorem for Line Integrals, and it lets you bypass any horrible parametrization entirely.</p>
+    <p>The professor loves this: he gives you a curve parametrized as something like $\mathbf{r}(t) = \langle t+\sin(\pi t),\, 2t+\cos(\pi t)\rangle$ — completely un-integrable directly — and if $\mathbf{F}$ is conservative you just evaluate $f(\text{endpoint}) - f(\text{startpoint})$.</p>
+
+    <div class="box blue">
+      <div class="box-label">Test for Conservative (2D)</div>
+      <p>$\mathbf{F} = \langle P, Q\rangle$ is conservative on a simply connected region (no holes) if and only if $\dfrac{\partial P}{\partial y} = \dfrac{\partial Q}{\partial x}$ everywhere.</p>
+    </div>
+
+    <div class="box blue">
+      <div class="box-label">Test for Conservative (3D)</div>
+      <p>$\mathbf{F} = \langle P, Q, R\rangle$ is conservative if and only if $\text{curl}\,\mathbf{F} = \mathbf{0}$, i.e., all three conditions hold: $\frac{\partial R}{\partial y} = \frac{\partial Q}{\partial z}$, $\frac{\partial P}{\partial z} = \frac{\partial R}{\partial x}$, $\frac{\partial Q}{\partial x} = \frac{\partial P}{\partial y}$.</p>
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">Finding the Potential Function $f$</div>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Integrate $\frac{\partial f}{\partial x} = P$ with respect to $x$: get $f = (\text{expression}) + g(y)$ (or $g(y,z)$ in 3D).</li>
+        <li><span class="step-num">2</span>Differentiate your result with respect to $y$ and set equal to $Q$. Solve for $g'(y)$.</li>
+        <li><span class="step-num">3</span>Integrate to get $g(y)$. In 3D, differentiate w.r.t. $z$ and match $R$ to find the constant.</li>
+        <li><span class="step-num">4</span>FTC: $\displaystyle\int_C \mathbf{F}\cdot d\mathbf{r} = f(\mathbf{r}(b)) - f(\mathbf{r}(a))$.</li>
+      </ol>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p><strong>Endpoints from parametrization:</strong> You still need to plug $t=a$ and $t=b$ into $\mathbf{r}(t)$ to get the actual points — the potential doesn't know the parametrization. <strong>Simply connected domain:</strong> the test $\partial P/\partial y = \partial Q/\partial x$ guarantees conservative only on simply connected domains. If the domain has a hole (like $\mathbb{R}^2\setminus\{(0,0)\}$), the test is necessary but not sufficient.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT2 Q2 (7 pts)</div>
+      <p>Evaluate $\int_C \mathbf{F}\cdot d\mathbf{r}$ where $\mathbf{F} = \langle 4x^3y^2 - 2xy^3,\; 2x^4y - 3x^2y^2 + 4y^3\rangle$ and $C$ is parametrized by $\mathbf{r}(t) = \langle t + \sin(\pi t),\; 2t + \cos(\pi t)\rangle$, $0 \le t \le 1$.</p>
+      <p><strong>Step 1 — check conservative.</strong> $P = 4x^3y^2 - 2xy^3$, $Q = 2x^4y - 3x^2y^2 + 4y^3$.</p>
+      $$\frac{\partial P}{\partial y} = 8x^3y - 6xy^2,\qquad \frac{\partial Q}{\partial x} = 8x^3y - 6xy^2\quad\checkmark$$
+      <p>$\mathbf{F}$ is conservative (on $\mathbb{R}^2$, which is simply connected).</p>
+      <p><strong>Step 2 — find potential.</strong> Integrate $P$ w.r.t. $x$:</p>
+      $$f = x^4y^2 - x^2y^3 + g(y)$$
+      <p>Differentiate w.r.t. $y$ and match $Q$: $\frac{\partial f}{\partial y} = 2x^4y - 3x^2y^2 + g'(y) = 2x^4y - 3x^2y^2 + 4y^3$. So $g'(y) = 4y^3 \Rightarrow g(y) = y^4$.</p>
+      $$f(x,y) = x^4y^2 - x^2y^3 + y^4$$
+      <p><strong>Step 3 — find endpoints.</strong></p>
+      $$\mathbf{r}(0) = \langle 0 + \sin 0,\; 0 + \cos 0\rangle = \langle 0,\; 1\rangle$$
+      $$\mathbf{r}(1) = \langle 1 + \sin\pi,\; 2 + \cos\pi\rangle = \langle 1,\; 1\rangle$$
+      <p><strong>Step 4 — FTC.</strong></p>
+      $$\int_C \mathbf{F}\cdot d\mathbf{r} = f(1,1) - f(0,1) = (1 - 1 + 1) - (0 - 0 + 1) = 1 - 1 = \mathbf{0}$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Let $\mathbf{F} = \langle 2xy + z^2,\; x^2 + 2yz,\; y^2 + 2xz\rangle$. Show $\mathbf{F}$ is conservative, find a potential function, and evaluate $\int_C \mathbf{F}\cdot d\mathbf{r}$ from $(0,0,0)$ to $(1,2,3)$.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p><strong>Check curl $\mathbf{F} = \mathbf{0}$:</strong> $P=2xy+z^2$, $Q=x^2+2yz$, $R=y^2+2xz$.</p>
+        <p>$\partial R/\partial y - \partial Q/\partial z = 2y - 2y = 0$ ✓, $\partial P/\partial z - \partial R/\partial x = 2z-2z=0$ ✓, $\partial Q/\partial x - \partial P/\partial y = 2x-2x=0$ ✓</p>
+        <p><strong>Potential:</strong> Integrate $P$ w.r.t. $x$: $f = x^2y + xz^2 + g(y,z)$.</p>
+        <p>$\partial f/\partial y = x^2 + g_y = Q = x^2+2yz \Rightarrow g_y = 2yz \Rightarrow g = y^2z + h(z)$.</p>
+        <p>$\partial f/\partial z = 2xz + y^2 + h'(z) = R = y^2+2xz \Rightarrow h'(z)=0 \Rightarrow h = C$.</p>
+        $$f(x,y,z) = x^2y + xz^2 + y^2z$$
+        <p><strong>FTC:</strong> $f(1,2,3) - f(0,0,0) = (2 + 9 + 12) - 0 = \boxed{23}$</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2B: Green's Theorem ─── -->
+  <div class="sec-label">2B · Green's Theorem</div>
+  <div class="card">
+    <div class="card-title">Green's Theorem</div>
+    <p>Green's theorem converts a line integral over a closed curve $C$ in the plane into a double integral over the enclosed region $D$. Its power is in the trade: it lets you replace an integral you can't compute directly (the professor loves sticking things like $\sqrt{1+x^3}$ in as $P$ — no antiderivative in sight) with a simple area integral over $D$. The currency of the trade is $\partial Q/\partial x - \partial P/\partial y$, which measures how much the field "rotates" locally.</p>
+
+    <div class="box blue">
+      <div class="box-label">Green's Theorem</div>
+      $$\oint_C P\,dx + Q\,dy = \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA$$
+      <p>where $C$ is the positively oriented (counterclockwise) boundary of $D$.</p>
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">The Recipe</div>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Identify $P$ and $Q$ from the integrand.</li>
+        <li><span class="step-num">2</span>Check orientation. <strong>Clockwise?</strong> Apply Green's with a minus sign out front.</li>
+        <li><span class="step-num">3</span>Compute $\partial Q/\partial x - \partial P/\partial y$.</li>
+        <li><span class="step-num">4</span>Set up and evaluate $\iint_D (\partial Q/\partial x - \partial P/\partial y)\,dA$ over the enclosed region. Sketch and label $D$ to get the bounds.</li>
+      </ol>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p><strong>Orientation first, always.</strong> Clockwise multiplies the right side by $-1$. <strong>Signal for Green's:</strong> if one part of the integrand has no antiderivative (like $\sqrt{1+x^3}$ as $P$), that's a deliberate hint — you're meant to convert to a double integral so $P$ drops out of the differentiation.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT2 Q3 (5 pts)</div>
+      <p>Use Green's theorem to evaluate $\displaystyle\int_C \sqrt{1+x^3}\,dx + 2xy\,dy$, where $C$ is the <em>clockwise</em>-oriented triangle with vertices $(0,0)$, $(1,0)$, $(1,3)$.</p>
+      <p><strong>Step 1 — identify.</strong> $P = \sqrt{1+x^3}$, $Q = 2xy$.</p>
+      <p><strong>Step 2 — orientation.</strong> $C$ is clockwise, so we multiply by $-1$.</p>
+      $$\int_C = -\iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right)\,dA = -\iint_D (2y - 0)\,dA = -2\iint_D y\,dA$$
+      <p>(Note: $\partial P/\partial y = 0$ since $P$ has no $y$. This is why the integrand was chosen — the hard term vanishes.)</p>
+      <p><strong>Step 3 — describe $D$.</strong> Triangle $(0,0),(1,0),(1,3)$. Boundary lines: $y=0$, $x=1$, and $y=3x$ (slope $3$ from origin to $(1,3)$). Type I: $x \in [0,1]$, $y \in [0, 3x]$.</p>
+      $$-2\int_0^1\int_0^{3x} y\,dy\,dx = -2\int_0^1\frac{(3x)^2}{2}\,dx = -2\int_0^1\frac{9x^2}{2}\,dx = -9\int_0^1 x^2\,dx = -9\cdot\frac{1}{3} = -3$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Evaluate $\displaystyle\oint_C (x^2-y)\,dx + x\,dy$ where $C$ is the unit circle $x^2+y^2=1$, oriented counterclockwise.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p>$P = x^2-y$, $Q = x$. $\partial Q/\partial x - \partial P/\partial y = 1 - (-1) = 2$.</p>
+        <p>$D$ is the unit disk, area $= \pi$.</p>
+        $$\oint_C = \iint_D 2\,dA = 2\pi$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2C: Stokes' Theorem ─── -->
+  <div class="sec-label">2C · Stokes' Theorem</div>
+  <div class="card">
+    <div class="card-title">Stokes' Theorem</div>
+    <p>Stokes' theorem is the 3D generalization of Green's theorem. It converts a line integral around a closed curve $C$ in space into a surface integral over any surface $S$ that has $C$ as its boundary. You get to choose whichever $S$ is most convenient — and the flat surface (a plane or disk) spanned by a triangular curve is almost always the easiest choice. The curl of $\mathbf{F}$ plays the role that $\partial Q/\partial x - \partial P/\partial y$ played in Green's theorem.</p>
+
+    <div class="box blue">
+      <div class="box-label">Stokes' Theorem</div>
+      $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S}$$
+      <p>where $S$ is any oriented surface bounded by $C$, with orientation consistent with $C$ via the right-hand rule.</p>
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">Computing curl F</div>
+      $$\nabla\times\mathbf{F} = \begin{vmatrix}\mathbf{i} & \mathbf{j} & \mathbf{k}\\ \partial_x & \partial_y & \partial_z\\ P & Q & R\end{vmatrix} = \left\langle \frac{\partial R}{\partial y}-\frac{\partial Q}{\partial z},\;\frac{\partial P}{\partial z}-\frac{\partial R}{\partial x},\;\frac{\partial Q}{\partial x}-\frac{\partial P}{\partial y}\right\rangle$$
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">The Recipe</div>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Compute $\nabla\times\mathbf{F}$.</li>
+        <li><span class="step-num">2</span>Choose a convenient surface $S$ bounded by $C$. For a triangle, use the plane through the three vertices.</li>
+        <li><span class="step-num">3</span>Parametrize $S$: $\mathbf{r}(u,v) = \ldots$. Compute $\mathbf{r}_u \times \mathbf{r}_v$.</li>
+        <li><span class="step-num">4</span>Check orientation: the cross product should point in the direction consistent with the right-hand rule for $C$'s direction. "Counter-clockwise when viewed from above" → normal has positive $z$-component.</li>
+        <li><span class="step-num">5</span>Evaluate $\displaystyle\iint_D (\nabla\times\mathbf{F})\cdot(\mathbf{r}_u\times\mathbf{r}_v)\,dA$.</li>
+      </ol>
+    </div>
+
+    <div class="box amber">
+      <div class="box-label">Finding the Plane Through 3 Points</div>
+      <p>For vertices $A$, $B$, $C$: form $\mathbf{v}_1 = B-A$ and $\mathbf{v}_2 = C-A$. Normal $\mathbf{n} = \mathbf{v}_1\times\mathbf{v}_2$. Plane equation: $\mathbf{n}\cdot(\mathbf{r}-A) = 0$.</p>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Orientation Trap</div>
+      <p>"Counter-clockwise when viewed from above (from $+z$)" means the normal $\mathbf{n}$ must point upward (positive $z$-component). If $\mathbf{r}_x\times\mathbf{r}_y$ points downward, negate it. Getting the sign wrong loses all points.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example — MT2 Q4 (8 pts)</div>
+      <p>Use Stokes' theorem to evaluate $\int_C \mathbf{F}\cdot d\mathbf{r}$ where $\mathbf{F} = \langle xy,\,yz,\,zx\rangle$ and $C$ is the triangle with vertices $(1,0,0)$, $(0,1,0)$, $(0,0,1)$, oriented counter-clockwise when viewed from above.</p>
+      <p><strong>Step 1 — curl $\mathbf{F}$.</strong> $P=xy$, $Q=yz$, $R=zx$.</p>
+      $$\nabla\times\mathbf{F} = \langle \partial_y(zx)-\partial_z(yz),\;\partial_z(xy)-\partial_x(zx),\;\partial_x(yz)-\partial_y(xy)\rangle = \langle -y,\,-z,\,-x\rangle$$
+      <p><strong>Step 2 — choose surface.</strong> Use the flat triangle itself. It lies on the plane $x+y+z=1$.</p>
+      <p><strong>Step 3 — parametrize.</strong> Use $x,y$ as parameters: $\mathbf{r}(x,y) = \langle x,\,y,\,1-x-y\rangle$ over $D = \{x\ge 0,\,y\ge 0,\,x+y\le 1\}$.</p>
+      $$\mathbf{r}_x = \langle 1,0,-1\rangle,\quad \mathbf{r}_y = \langle 0,1,-1\rangle$$
+      $$\mathbf{r}_x\times\mathbf{r}_y = \langle (0)(-1)-(−1)(1),\,(−1)(0)−(1)(−1),\,(1)(1)−(0)(0)\rangle = \langle 1,\,1,\,1\rangle$$
+      <p><strong>Step 4 — orientation check.</strong> $z$-component of $\langle 1,1,1\rangle$ is positive ✓ (CCW from above → upward normal).</p>
+      <p><strong>Step 5 — on the surface</strong>, $z = 1-x-y$, so $\nabla\times\mathbf{F} = \langle -y,\,-(1-x-y),\,-x\rangle$.</p>
+      $$(\nabla\times\mathbf{F})\cdot\langle 1,1,1\rangle = -y - (1-x-y) - x = -y-1+x+y-x = -1$$
+      $$\iint_D (-1)\,dA = -\text{Area}(D) = -\frac{1}{2}$$
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem</div>
+      <p>Use Stokes' theorem to evaluate $\oint_C \mathbf{F}\cdot d\mathbf{r}$ where $\mathbf{F} = \langle -y^2,\,x,\,z^2\rangle$ and $C$ is the intersection of the plane $y+z=2$ with the cylinder $x^2+y^2=1$, oriented counter-clockwise when viewed from above.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p><strong>curl $\mathbf{F}$:</strong> $P=-y^2$, $Q=x$, $R=z^2$.</p>
+        $$\nabla\times\mathbf{F} = \langle 0-0,\,0-0,\,1-(-2y)\rangle = \langle 0,\,0,\,1+2y\rangle$$
+        <p><strong>Surface:</strong> $z=2-y$ over $D=\{x^2+y^2\le 1\}$. Parametrize: $\mathbf{r}(x,y)=\langle x,y,2-y\rangle$, $\mathbf{r}_x=\langle 1,0,0\rangle$, $\mathbf{r}_y=\langle 0,1,-1\rangle$.</p>
+        $$\mathbf{r}_x\times\mathbf{r}_y = \langle 0,\,1,\,1\rangle\quad (z\text{-component positive}\ \checkmark)$$
+        $$\iint_D \langle 0,0,1+2y\rangle\cdot\langle 0,1,1\rangle\,dA = \iint_D (1+2y)\,dA = \iint_D 1\,dA + 2\iint_D y\,dA$$
+        <p>$\iint_D 1\,dA = \pi$ (unit disk). $\iint_D y\,dA = 0$ (odd function on symmetric domain).</p>
+        $$\oint_C \mathbf{F}\cdot d\mathbf{r} = \pi$$
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── 2D: Divergence Theorem ─── -->
+  <div class="sec-label">2D · The Divergence Theorem</div>
+  <div class="card">
+    <div class="card-title">The Divergence Theorem</div>
+    <p>The Divergence theorem converts a surface integral over a <em>closed</em> surface $S$ into a volume integral over the enclosed solid $E$. It's the 3D analog of the Fundamental Theorem — the "outward flow" across the entire boundary equals the total "source strength" (divergence) inside. Its power shows up when computing a surface integral directly would require splitting $S$ into multiple pieces — instead, you integrate one simple function over the whole volume. This theorem did not appear on MT2, making it a prime candidate for the final.</p>
+
+    <div class="box blue">
+      <div class="box-label">Divergence Theorem</div>
+      $$\oiint_S \mathbf{F}\cdot d\mathbf{S} = \iiint_E (\nabla\cdot\mathbf{F})\,dV$$
+      <p>where $S$ is the closed (no boundary) surface enclosing $E$, oriented with the <em>outward</em> normal.</p>
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">Computing Divergence</div>
+      <p>For $\mathbf{F} = \langle P, Q, R\rangle$:</p>
+      $$\nabla\cdot\mathbf{F} = \frac{\partial P}{\partial x} + \frac{\partial Q}{\partial y} + \frac{\partial R}{\partial z}$$
+    </div>
+
+    <div class="box accent">
+      <div class="box-label">The Recipe</div>
+      <ol class="steps">
+        <li><span class="step-num">1</span>Verify $S$ is closed (fully encloses a solid, no boundary curve). If not, close it by adding a cap surface.</li>
+        <li><span class="step-num">2</span>Compute $\nabla\cdot\mathbf{F}$. If it's 0, the flux is 0 immediately.</li>
+        <li><span class="step-num">3</span>Set up $\iiint_E (\nabla\cdot\mathbf{F})\,dV$ using the appropriate coordinate system.</li>
+        <li><span class="step-num">4</span>If you added a cap: subtract the cap's contribution. $\text{Flux through original} = \text{DT result} - \text{Flux through cap}$.</li>
+      </ol>
+    </div>
+
+    <div class="box rose">
+      <div class="box-label">Traps</div>
+      <p><strong>Outward normal:</strong> always outward on the whole closed surface. If you add a closing cap, decide which direction "outward" means for that cap and account for sign. <strong>Coordinate choice:</strong> use spherical for ball-shaped $E$, cylindrical for cylinder-shaped $E$.</p>
+    </div>
+
+    <div class="example">
+      <div class="ex-label">Worked Example</div>
+      <p>Compute the flux $\oiint_S \mathbf{F}\cdot d\mathbf{S}$ where $\mathbf{F} = \langle x^3,y^3,z^3\rangle$ and $S$ is the sphere of radius 2 centered at the origin, with outward normal.</p>
+      <p><strong>$\nabla\cdot\mathbf{F}$</strong> $= 3x^2 + 3y^2 + 3z^2 = 3\rho^2$ in spherical coordinates.</p>
+      <p><strong>Volume integral in spherical,</strong> $E$ is the ball $\rho \le 2$:</p>
+      $$\iiint_E 3\rho^2\,dV = 3\int_0^{2\pi}\int_0^\pi\int_0^2 \rho^2\cdot\rho^2\sin\phi\,d\rho\,d\phi\,d\theta = 3\cdot(2\pi)\cdot 2\cdot\frac{32}{5} = \frac{384\pi}{5}$$
+      <p>(Recall: $\int_0^\pi\sin\phi\,d\phi = 2$ and $\int_0^2\rho^4\,d\rho = 32/5$.)</p>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem A — Build Confidence</div>
+      <p>Find $\oiint_S \mathbf{F}\cdot d\mathbf{S}$ where $\mathbf{F} = \langle x+y^2, y+z^2, z+x^2\rangle$ and $S$ is the surface of the unit cube $[0,1]^3$ with outward normals.</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p>$\nabla\cdot\mathbf{F} = 1 + 1 + 1 = 3$. Volume of cube = 1.</p>
+        $$\iiint_E 3\,dV = 3\cdot 1 = 3$$
+      </div>
+    </div>
+
+    <div class="practice-card">
+      <div class="pr-label">Practice Problem B — Open Surface (Closing Trick)</div>
+      <p>Find the flux of $\mathbf{F} = \langle x, y, z\rangle$ through the paraboloid $z = 1 - x^2 - y^2$, $z \ge 0$, with upward normal. (Hint: close it with the disk $z=0$, $x^2+y^2\le 1$.)</p>
+      <button class="toggle-sol">▶ Show Solution</button>
+      <div class="sol-body">
+        <p>Let $S_1$ = paraboloid (upward normal) and $S_2$ = disk $z=0$, $x^2+y^2\le 1$ (downward normal for closing). $S = S_1 \cup S_2$ is closed with outward normal (up on $S_1$, down on $S_2$).</p>
+        <p>$\nabla\cdot\mathbf{F} = 3$. $E$ = region under paraboloid above $z=0$:</p>
+        $$\iiint_E 3\,dV = 3\int_0^{2\pi}\int_0^1\int_0^{1-r^2} r\,dz\,dr\,d\theta = 3\cdot 2\pi\int_0^1 r(1-r^2)\,dr = 6\pi\left[\frac{r^2}{2}-\frac{r^4}{4}\right]_0^1 = 6\pi\cdot\frac{1}{4} = \frac{3\pi}{2}$$
+        <p>Flux through $S_2$ (disk $z=0$, downward $\mathbf{n} = \langle 0,0,-1\rangle$): $\mathbf{F}\cdot\mathbf{n} = -z = 0$ on $z=0$. So flux through $S_2 = 0$.</p>
+        <p>Therefore flux through $S_1$ = $\frac{3\pi}{2} - 0 = \boxed{\dfrac{3\pi}{2}}$.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 3 — WHICH THEOREM?
+═══════════════════════════════════════════════ -->
+<div id="tab-decide" class="tab-panel">
+<div class="main">
+
+  <div class="sec-label">Decision Guide — Choosing the Right Tool</div>
+  <div class="card">
+    <p>The professor's MT2 problems are designed so that direct computation is either impossible or extremely tedious — you must recognize which theorem applies. The key questions are: (1) are you integrating over a curve or a surface? (2) is it closed or open? (3) where does the field live (2D or 3D)?</p>
+  </div>
+
+  <div class="sec-label">Step 1 — What are you integrating over?</div>
+  <div class="decide-node">
+    <div class="decide-q">Is the integral over a <strong>curve</strong> or a <strong>surface</strong>?</div>
+    <div class="decide-branches">
+      <div class="decide-branch"><span class="decide-cond">CURVE →</span><span>Go to Step 2</span></div>
+      <div class="decide-branch"><span class="decide-cond">SURFACE →</span><span>Go to Step 4</span></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Step 2 — (Curve) Is C closed?</div>
+  <div class="decide-node">
+    <div class="decide-q">Does the curve $C$ start and end at the same point (closed loop)?</div>
+    <div class="decide-branches">
+      <div class="decide-branch"><span class="decide-cond">YES →</span><span>Go to Step 3</span></div>
+      <div class="decide-branch"><span class="decide-cond">NO (open path) →</span><div><span class="decide-result">Check if F is conservative.</span> If yes: <strong>FTC for Line Integrals</strong> — find potential $f$, evaluate $f(\text{end}) - f(\text{start})$. If no: direct parametrization (plug in $\mathbf{r}(t)$ and integrate).</div></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Step 3 — (Closed Curve) 2D or 3D?</div>
+  <div class="decide-node">
+    <div class="decide-q">Is the closed curve $C$ planar (lies in a flat plane)?</div>
+    <div class="decide-branches">
+      <div class="decide-branch"><span class="decide-cond">YES, in the xy-plane →</span><div><span class="decide-result">Green's Theorem.</span> Convert to $\iint_D (\partial Q/\partial x - \partial P/\partial y)\,dA$. Check orientation: clockwise → multiply by $-1$. Signal: if $P$ or $Q$ has no antiderivative, that term will vanish under differentiation.</div></div>
+      <div class="decide-branch"><span class="decide-cond">YES, in any plane in 3D →</span><div><span class="decide-result">Stokes' Theorem.</span> Choose the flat surface spanned by $C$. Compute curl $\mathbf{F}$, find $\mathbf{r}_u\times\mathbf{r}_v$, check orientation via right-hand rule.</div></div>
+      <div class="decide-branch"><span class="decide-cond">NO (genuinely 3D, non-planar) →</span><div><span class="decide-result">Stokes' Theorem</span> with a cleverly chosen surface (not necessarily flat).</div></div>
+    </div>
+  </div>
+
+  <div class="sec-label">Step 4 — (Surface) Is S closed?</div>
+  <div class="decide-node">
+    <div class="decide-q">Does the surface $S$ fully enclose a solid with no boundary curve?</div>
+    <div class="decide-branches">
+      <div class="decide-branch"><span class="decide-cond">YES →</span><div><span class="decide-result">Divergence Theorem.</span> Compute $\nabla\cdot\mathbf{F}$ and integrate over the enclosed volume $E$. Use spherical for balls, cylindrical for cylinders. If div $\mathbf{F} = 0$, flux is immediately 0.</div></div>
+      <div class="decide-branch"><span class="decide-cond">NO (open surface) →</span><div>Try <strong>closing it</strong> with a simple cap, apply DT to get total flux, then <strong>subtract the cap's flux</strong>. Otherwise: direct computation (parametrize, compute $\iint(\mathbf{F}\cdot\mathbf{n})\,dS$).</div></div>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="sec-label">Quick-Recognition Table</div>
+  <div class="card">
+    <table style="width:100%; border-collapse:collapse; font-size:14px;">
+      <thead>
+        <tr style="border-bottom:2px solid var(--border);">
+          <th style="text-align:left;padding:8px 12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;">Scenario</th>
+          <th style="text-align:left;padding:8px 12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;">Theorem</th>
+          <th style="text-align:left;padding:8px 12px;color:var(--text);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:0.06em;">Signal in the problem</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 12px;color:var(--text2);">Open path, F conservative</td>
+          <td style="padding:10px 12px;font-weight:600;color:var(--accent);">FTC for Line Integrals</td>
+          <td style="padding:10px 12px;color:var(--text2);">Nasty parametrization, $\partial P/\partial y = \partial Q/\partial x$</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 12px;color:var(--text2);">Closed curve in plane</td>
+          <td style="padding:10px 12px;font-weight:600;color:var(--accent);">Green's Theorem</td>
+          <td style="padding:10px 12px;color:var(--text2);">One integrand piece has no antiderivative; closed curve labeled</td>
+        </tr>
+        <tr style="border-bottom:1px solid var(--border);">
+          <td style="padding:10px 12px;color:var(--text2);">Closed curve in 3D space</td>
+          <td style="padding:10px 12px;font-weight:600;color:var(--accent);">Stokes' Theorem</td>
+          <td style="padding:10px 12px;color:var(--text2);">Triangle or loop in 3D; "CCW viewed from above/outside"</td>
+        </tr>
+        <tr>
+          <td style="padding:10px 12px;color:var(--text2);">Closed surface enclosing solid</td>
+          <td style="padding:10px 12px;font-weight:600;color:var(--accent);">Divergence Theorem</td>
+          <td style="padding:10px 12px;color:var(--text2);">Sphere, cube, cylinder; "outward normal"; flux computation</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="sec-label">Key Vector Identities — Memorize These</div>
+  <div class="card">
+    <div class="box blue">
+      <div class="box-label">Always True</div>
+      <p>$\nabla\cdot(\nabla\times\mathbf{F}) = 0$ — the divergence of a curl is always zero.</p>
+      <p style="margin-top:6px">$\nabla\times(\nabla f) = \mathbf{0}$ — the curl of a gradient is always zero.</p>
+      <p style="margin-top:6px">$\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$ — product rule for divergence of cross product.</p>
+      <p style="margin-top:6px">$f\nabla f = \nabla(f^2/2)$ — so $\int_C f\nabla f\cdot d\mathbf{r} = 0$ for any closed curve $C$.</p>
+    </div>
+    <div class="box rose" style="margin-top:0">
+      <div class="box-label">Common False Statements</div>
+      <p>$\nabla\cdot\mathbf{F} = 0 \not\Rightarrow \mathbf{F} = \mathbf{0}$ (counterexample: $\mathbf{F} = \langle -y, x, 0\rangle$)</p>
+      <p style="margin-top:6px">$\int_{-C} f\,ds \ne -\int_C f\,ds$ — scalar line integrals are orientation-independent. Vector line integrals flip sign; scalar ones do not.</p>
+      <p style="margin-top:6px">$\nabla\cdot(\mathbf{F}\times\mathbf{G}) \ne \mathbf{G}\cdot(\nabla\times\mathbf{F})$ — the right side is missing the $-\mathbf{F}\cdot(\nabla\times\mathbf{G})$ term.</p>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     TAB 4 — T/F DRILL
+═══════════════════════════════════════════════ -->
+<div id="tab-tf" class="tab-panel">
+<div class="main">
+
+  <div class="sec-label">How to Use</div>
+  <div class="card">
+    <p>Click any card to reveal the answer and justification. For the final exam, T/F questions require a brief written justification — not just True/False. Practice stating <em>why</em> before you click. Each category is labeled with its source.</p>
+    <p>The final's T/F section will look like the complex analysis questions in the Review PDF — brief sentence justification required. For vector calc T/F, this likely means citing the relevant theorem or giving a counterexample in one sentence.</p>
+  </div>
+
+  <div class="sec-label">From MT1 — Integration &amp; Coordinates</div>
+  <div class="tf-grid">
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT1 · Q1(i)</div>
+      <div class="tf-statement">For every $0 \le \alpha \le \pi$, the equation $\phi = \alpha$ in spherical coordinates describes a cone.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>At $\alpha = 0$, $\phi = 0$ describes only the positive $z$-axis (a ray, not a cone). Similarly $\alpha = \pi$ gives the negative $z$-axis. For $0 < \alpha < \pi$, it is a cone — but the statement says "every $0 \le \alpha \le \pi$," which includes the degenerate cases.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-true">
+      <div class="tf-source">MT1 · Q1(ii)</div>
+      <div class="tf-statement">$\displaystyle\int_1^4\int_0^1 \left(x^2 + \sqrt{y}\right)\sin(x^2y^2)\,dx\,dy \le 9$</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>On the domain $x\in[0,1]$, $y\in[1,4]$: $x^2 \le 1$ and $\sqrt{y} \le 2$, so $x^2+\sqrt{y} \le 3$. Also $|\sin(\cdot)| \le 1$. The area of the domain is $1\times 3 = 3$. So the integral is at most $3\times 1\times 3 = 9$. (This is the ML inequality / comparison principle for double integrals.)</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-true">
+      <div class="tf-source">MT1 · Q1(iii)</div>
+      <div class="tf-statement">$\displaystyle\int_0^1\int_0^1 f(x)f(y)\,dy\,dx = \left(\int_0^1 f(t)\,dt\right)^2$</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>By Fubini's theorem, since $f(x)$ doesn't depend on $y$ and $f(y)$ doesn't depend on $x$, the double integral factors: $\int_0^1 f(x)\left(\int_0^1 f(y)\,dy\right)dx = \left(\int_0^1 f(y)\,dy\right)\left(\int_0^1 f(x)\,dx\right) = \left(\int_0^1 f(t)\,dt\right)^2$.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT1 · Q1(iv)</div>
+      <div class="tf-statement">If $D = \{x^2+y^2 \le 4\}$, then $\displaystyle\iint_D \sqrt{4-x^2-y^2}\,dA = \frac{32\pi}{3}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>In polar: $\int_0^{2\pi}\int_0^2 \sqrt{4-r^2}\cdot r\,dr\,d\theta$. Let $u=4-r^2$: $= 2\pi\int_0^4 \sqrt{u}\,\frac{du}{2} = \pi\left[\frac{2}{3}u^{3/2}\right]_0^4 = \pi\cdot\frac{2}{3}\cdot 8 = \frac{16\pi}{3}$. The correct answer is $\frac{16\pi}{3}$, not $\frac{32\pi}{3}$. (It equals the volume of a hemisphere of radius 2.)</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT1 · Q1(v)</div>
+      <div class="tf-statement">If $\displaystyle\iint_D f(x,y)\,dA = 0$, then $f$ is the zero function.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>A function can be positive on part of $D$ and negative on another part, so the positive and negative contributions cancel. Example: $f(x,y) = x$ on $D = [-1,1]^2$; then $\iint_D x\,dA = 0$ by symmetry, but $f \ne 0$.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">From MT2 — Vector Calculus</div>
+  <div class="tf-grid">
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT2 · Q1(i)</div>
+      <div class="tf-statement">If $\nabla\cdot\mathbf{F} = 0$, then $\mathbf{F} = \mathbf{0}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>Counterexample: $\mathbf{F} = \langle -y, x, 0\rangle$. Then $\nabla\cdot\mathbf{F} = 0$ but $\mathbf{F} \ne \mathbf{0}$. Zero divergence means the field has no sources or sinks, not that it vanishes.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT2 · Q1(ii)</div>
+      <div class="tf-statement">$\displaystyle\int_{-C} f\,ds = -\int_C f\,ds$</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>This confuses <em>scalar</em> line integrals ($f\,ds$) with <em>vector</em> line integrals ($\mathbf{F}\cdot d\mathbf{r}$). Scalar line integrals measure arc length weighted by $f$ — they are orientation-independent, so $\int_{-C}f\,ds = +\int_C f\,ds$. Only vector line integrals flip sign when orientation reverses.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT2 · Q1(iii)</div>
+      <div class="tf-statement">$\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F})$</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>The correct identity is $\nabla\cdot(\mathbf{F}\times\mathbf{G}) = \mathbf{G}\cdot(\nabla\times\mathbf{F}) - \mathbf{F}\cdot(\nabla\times\mathbf{G})$. The statement is missing the second term $-\mathbf{F}\cdot(\nabla\times\mathbf{G})$.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">MT2 · Q1(iv)</div>
+      <div class="tf-statement">There exists a vector field $\mathbf{F}$ such that $\nabla\times\mathbf{F} = x\mathbf{i} + y\mathbf{j} + z\mathbf{k}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>The divergence of any curl is identically zero: $\nabla\cdot(\nabla\times\mathbf{F}) = 0$ always. But $\nabla\cdot\langle x,y,z\rangle = 1+1+1 = 3 \ne 0$. A field with nonzero divergence cannot be the curl of anything.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-true">
+      <div class="tf-source">MT2 · Q1(v)</div>
+      <div class="tf-statement">If $C$ is a closed curve, then $\displaystyle\int_C f\nabla f\cdot d\mathbf{r} = 0$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>$f\nabla f = \nabla\!\left(\tfrac{f^2}{2}\right)$ — it is a gradient field with potential $f^2/2$. Any gradient field is conservative, and the line integral of a conservative field over a closed curve is always zero by FTC.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="sec-label">Predicted Final Exam T/F — Vector Calculus</div>
+  <div class="card" style="margin-bottom:14px">
+    <p>The final's T/F requires brief justification (unlike the midterms). Practice stating the reason in one sentence. These are the kinds of conceptual statements likely to appear based on lecture and the vector identity list.</p>
+  </div>
+  <div class="tf-grid">
+
+    <div class="tf-card t-true">
+      <div class="tf-source">Predicted · Vector Identity</div>
+      <div class="tf-statement">For any vector field $\mathbf{F}$, $\nabla\cdot(\nabla\times\mathbf{F}) = 0$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>This is always true — the divergence of a curl is identically zero, provable by direct computation (mixed partials cancel). Equivalently: a curl field has no sources or sinks, so its divergence is zero everywhere.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-true">
+      <div class="tf-source">Predicted · Vector Identity</div>
+      <div class="tf-statement">For any scalar function $f$, $\nabla\times(\nabla f) = \mathbf{0}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>The curl of any gradient field is identically zero (mixed partials are equal by Clairaut's theorem, so they cancel). Equivalently: conservative fields are irrotational ($\text{curl} = 0$).</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-true">
+      <div class="tf-source">Predicted · FTC</div>
+      <div class="tf-statement">If $\mathbf{F}$ is conservative on a simply connected domain $D$ and $C$ is any closed curve in $D$, then $\oint_C \mathbf{F}\cdot d\mathbf{r} = 0$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">TRUE</div>
+        <p>If $\mathbf{F} = \nabla f$, then by FTC: $\oint_C \nabla f\cdot d\mathbf{r} = f(\text{endpoint}) - f(\text{startpoint}) = 0$ since a closed curve has the same start and end point.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">Predicted · Converse trap</div>
+      <div class="tf-statement">If $\iint_S (\nabla\times\mathbf{F})\cdot d\mathbf{S} = 0$ for one particular surface $S$, then $\mathbf{F}$ is conservative.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>The integral being zero on one surface tells you the flux of curl $\mathbf{F}$ through that surface vanishes — but the same might not hold on other surfaces. You'd need $\nabla\times\mathbf{F} = \mathbf{0}$ everywhere (and a simply connected domain) to conclude $\mathbf{F}$ is conservative.</p>
+      </div>
+    </div>
+
+    <div class="tf-card t-false">
+      <div class="tf-source">Predicted · Divergence Theorem</div>
+      <div class="tf-statement">If $\mathbf{F}$ has zero flux through every closed surface, then $\mathbf{F} = \mathbf{0}$.</div>
+      <div class="tf-hint">Click to reveal</div>
+      <div class="tf-answer">
+        <div class="tf-ans-label">FALSE</div>
+        <p>Zero flux through every closed surface implies $\nabla\cdot\mathbf{F} = 0$ everywhere (by DT applied to arbitrarily small regions), but a divergence-free field need not be zero. Example: $\mathbf{F} = \langle -y,x,0\rangle$ has zero divergence everywhere.</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</div>
+
+<script>
+function initAll() {
+  // Tab switching
+  document.querySelectorAll('.stab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      document.querySelectorAll('.stab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Toggle solutions
+  document.querySelectorAll('.toggle-sol').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const sol = btn.nextElementSibling;
+      const isOpen = sol.style.display === 'block';
+      sol.style.display = isOpen ? 'none' : 'block';
+      btn.textContent = isOpen ? '▶ Show Solution' : '▼ Hide Solution';
+    });
+  });
+
+  // T/F flip cards
+  document.querySelectorAll('.tf-card').forEach(card => {
+    card.addEventListener('click', () => {
+      card.classList.toggle('revealed');
+      const hint = card.querySelector('.tf-hint');
+      if (hint) hint.style.display = 'none';
+    });
+  });
+}
+</script>
+</body>
+</html>
